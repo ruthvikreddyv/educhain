@@ -27,11 +27,11 @@ def process(file: UploadFile = File(...)):
     except Exception:
         raise HTTPException(422,"PDF could not be parsed")
     patterns={
-        "student_name":r"(?:STUDENT NAME|Candidate Name|Student Name)\s*[:\-]\s*([^\n]+?)(?=\s+FATHER|\n|$)",
-        "institution":r"(?:INSTITUTE NAME|Institution|University Name|School Name)\s*[:\-]\s*([^\n]+?)(?=\s+ABC|\n|$)",
-        "degree":r"(?:COURSE / BRANCH|Degree|Course)\s*[:\-]\s*([^\n]+?)(?=\s+EXAM SESSION|\n|$)",
-        "gpa":r"(?:CGPA|GPA|SPI|Percentage)\s*[:\-]\s*([0-9]{1,3}(?:\.[0-9]+)?)",
-        "year":r"(?:Year of Passing|Graduation Year|Year)\s*[:\-]\s*([0-9]{4})"
+        "student_name":r"(?:STUDENT NAME|Candidate Name|Student Name)[ \t]*[:\-][ \t]*(\S[^\r\n]*?)(?=\s+FATHER|\r?\n|$)",
+        "institution":r"(?:INSTITUTE NAME|Institution|University Name|School Name)[ \t]*[:\-][ \t]*(\S[^\r\n]*?)(?=\s+ABC|\r?\n|$)",
+        "degree":r"(?:COURSE / BRANCH|Degree|Course)[ \t]*[:\-][ \t]*(\S[^\r\n]*?)(?=\s+EXAM SESSION|\r?\n|$)",
+        "gpa":r"(?:CGPA|GPA|SPI|Percentage)[ \t]*[:\-][ \t]*([0-9]{1,3}(?:\.[0-9]+)?)",
+        "year":r"(?:Year of Passing|Graduation Year|Year)[ \t]*[:\-][ \t]*([0-9]{4})"
     }
     fields={}
     for k,pattern in patterns.items():
