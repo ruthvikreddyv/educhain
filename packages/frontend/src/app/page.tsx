@@ -1,10 +1,60 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Shield, FileText, Brain, Link2, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import styles from "./credential.module.css";
+import { motion, useReducedMotion } from "framer-motion";
+import { Award, Shield, FileText, Brain, Link2, ArrowRight } from "lucide-react";
+
+// SHA-256 of the exact UTF-8 strings shown on the sample, without newlines.
+const samples = [
+  ["Degree 2026", "dee510290f62e9b53e227199d24c46c349da9c154344482a6af35d00fa8924b4"],
+  ["Degree 2025", "662bd2b19159d03992efc8539020c49550390f58b528ec5c85369a2b1bccc42b"],
+];
+
+function FingerprintDemo() {
+  const [changed, setChanged] = useState(false);
+  const [label, hash] = samples[Number(changed)];
+  return (
+    <div className={styles.demo} data-changed={changed}>
+      <div className={styles.stage} aria-hidden="true"
+        onPointerMove={event => {
+          if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const el = event.currentTarget;
+          const box = el.getBoundingClientRect();
+          el.style.setProperty("--yaw", ((event.clientX - box.left) / box.width - .5) * 26 + "deg");
+          el.style.setProperty("--pitch", (.5 - (event.clientY - box.top) / box.height) * 20 + "deg");
+        }}
+        onPointerLeave={event => {
+          event.currentTarget.style.removeProperty("--yaw");
+          event.currentTarget.style.removeProperty("--pitch");
+        }}>
+        <div className={styles.model}>
+          <div className={styles.glass} />
+          <div className={styles.paper}>
+            <span>EDUCHAIN &nbsp; / &nbsp; SAMPLE</span>
+            <strong>{label}</strong>
+            <i /><i />
+            <div className={styles.medal}><Award size={34} /></div>
+            <div key={label} className={styles.laser} />
+          </div>
+        </div>
+      </div>
+      <div className={styles.reader}>
+        <div aria-live="polite" aria-atomic="true">
+          <p>SHA-256 of “{label}”</p>
+          <code key={hash}>{hash}</code>
+        </div>
+        <button type="button" onClick={() => setChanged(value => !value)}>
+          {changed ? "Restore 2026" : "Change 2026 to 2025"} <ArrowRight size={16} />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
+  const reduced = useReducedMotion();
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950/40 to-indigo-900 text-white relative overflow-hidden">
       {/* Background blobs */}
@@ -31,13 +81,13 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12 px-6 pb-24 pt-10 md:flex-row md:items-start md:px-12 md:pt-16">
+      <section className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12 px-6 pb-12 pt-10 lg:flex-row lg:items-center md:px-12 md:pt-10">
         {/* Left */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduced ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="flex-1 text-center md:text-left"
+          className="flex-1 text-center lg:text-left"
         >
           <p className="mb-4 inline-flex items-center rounded-full bg-white/5 px-4 py-1 text-xs font-medium text-slate-300 ring-1 ring-white/15 backdrop-blur">
             Blockchain · IPFS · NLP
@@ -45,14 +95,14 @@ export default function Home() {
           <h1 className="mb-4 text-4xl font-black leading-tight tracking-tight md:text-6xl">
             Academic credentials,
             <span className="block bg-gradient-to-r from-indigo-300 via-purple-300 to-sky-300 bg-clip-text text-transparent">
-              verification made transparent.
+              easy to verify.
             </span>
           </h1>
           <p className="mb-8 max-w-xl text-base text-slate-300 md:text-lg">
             Prepare academic PDFs, generate document fingerprints, and check records against a configured Ethereum registry.
           </p>
 
-          <div className="mb-10 flex flex-col items-center gap-4 sm:flex-row sm:items-stretch">
+          <div className="mb-10 flex flex-col items-center gap-4 sm:flex-row sm:items-stretch sm:flex-wrap sm:justify-center lg:justify-start">
             <Link href="/upload">
               <button className="group inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-3 text-sm font-semibold text-white shadow-2xl shadow-indigo-500/40 transition hover:from-indigo-400 hover:to-purple-500 sm:w-auto">
                 <FileText className="mr-2 h-5 w-5" />
@@ -78,12 +128,14 @@ export default function Home() {
           </div>
         </motion.div>
 
-        {/* Right: feature cards */}
+        <FingerprintDemo />
+      </section>
+      <section aria-label="Features" className="relative mx-auto max-w-6xl px-6 pb-14 md:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduced ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="flex-1 grid w-full max-w-md grid-cols-1 gap-4 md:max-w-none md:grid-cols-2"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {[
             {
@@ -109,7 +161,7 @@ export default function Home() {
           ].map((item, i) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={reduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.15 * i }}
               className="rounded-2xl border border-white/10 bg-white/5 p-5 text-left backdrop-blur-sm"
