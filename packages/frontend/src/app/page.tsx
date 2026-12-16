@@ -63,25 +63,8 @@ export default function Home() {
         <div className="absolute -bottom-40 -right-10 h-96 w-96 rounded-full bg-indigo-600 blur-3xl" />
       </div>
 
-      {/* Navbar */}
-      <header className="relative z-10 flex items-center justify-between px-6 py-6 md:px-12">
-        <div className="text-2xl font-black tracking-tight">
-          <span className="bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
-            EduChain
-          </span>
-        </div>
-        <nav className="flex items-center gap-6 text-sm text-slate-300">
-          <Link href="/upload" className="hover:text-white">
-            Upload
-          </Link>
-          <Link href="/verify" className="hover:text-white">
-            Verify
-          </Link>
-        </nav>
-      </header>
-
       {/* Hero */}
-      <section className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12 px-6 pb-12 pt-10 lg:flex-row lg:items-center md:px-12 md:pt-10">
+      <section className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-12 px-6 pb-12 pt-10 lg:flex-row lg:items-center md:px-12 md:pt-16">
         {/* Left */}
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 24 }}
@@ -103,19 +86,15 @@ export default function Home() {
           </p>
 
           <div className="mb-10 flex flex-col items-center gap-4 sm:flex-row sm:items-stretch sm:flex-wrap sm:justify-center lg:justify-start">
-            <Link href="/upload">
-              <button className="group inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-3 text-sm font-semibold text-white shadow-2xl shadow-indigo-500/40 transition hover:from-indigo-400 hover:to-purple-500 sm:w-auto">
+            <Link href="/upload" className="group inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-3 text-sm font-semibold text-white shadow-2xl shadow-indigo-500/40 transition hover:from-indigo-400 hover:to-purple-500 sm:w-auto">
                 <FileText className="mr-2 h-5 w-5" />
                 Upload certificate
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </button>
-            </Link>
-            <Link href="/verify">
-              <button className="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-3 text-sm font-semibold text-slate-100 backdrop-blur hover:bg-white/10 sm:w-auto">
+              </Link>
+            <Link href="/verify" className="inline-flex w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-8 py-3 text-sm font-semibold text-slate-100 backdrop-blur hover:bg-white/10 sm:w-auto">
                 <Shield className="mr-2 h-5 w-5" />
                 Verify credential
-              </button>
-            </Link>
+              </Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
