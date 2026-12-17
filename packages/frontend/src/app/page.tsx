@@ -44,6 +44,8 @@ function FingerprintDemo() {
         <div aria-live="polite" aria-atomic="true">
           <p>SHA-256 of “{label}”</p>
           <code key={hash}>{hash}</code>
+          <div className="hash-grid" aria-hidden="true" key={label+"bits"}>{Array.from(hash,(char,i)=><i key={i} style={{opacity:0.18+parseInt(char,16)*0.054,animationDelay:i*5+"ms"}}/>)}</div>
+          <p>{changed ? "The year changed. The fingerprint is different." : "Each square represents one digit of the fingerprint."}</p>
         </div>
         <button type="button" onClick={() => setChanged(value => !value)}>
           {changed ? "Restore 2026" : "Change 2026 to 2025"} <ArrowRight size={16} />

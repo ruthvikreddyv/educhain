@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Missing(){return <main className="mx-auto max-w-4xl p-8"><h1 className="text-3xl font-bold">Page unavailable</h1><Link href="/verify" className="underline">Verify a credential →</Link></main>}
