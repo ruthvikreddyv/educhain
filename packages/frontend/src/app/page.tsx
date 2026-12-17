@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./credential.module.css";
 import { motion, useReducedMotion } from "framer-motion";
 import { Award, Shield, FileText, Brain, Link2, ArrowRight } from "lucide-react";
@@ -12,6 +12,26 @@ const samples = [
   ["Degree 2025", "662bd2b19159d03992efc8539020c49550390f58b528ec5c85369a2b1bccc42b"],
 ];
 
+function CompareFiles(){
+ const [results,set]=useState(["",""]);
+ const generation=useRef([0,0]);
+ async function digest(i:number,file?:File){
+   const id=++generation.current[i];
+   function put(value:string){if(id===generation.current[i])set(prev=>prev.map((x,k)=>k===i?value:x))}
+   if(!file)return put("");
+   if(file.size>32*1024*1024)return put("Choose a file up to 32 MB.");
+   put("Reading…");
+   try{
+    const buf=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+    put(Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,"0")).join(""));
+   }catch{put("Could not read this file. Try again.")}
+ }
+ const ready=results.every(x=>/^[0-9a-f]{64}$/.test(x));
+ return <section className="local-check"><h2>Compare two files</h2><p>Choose an original and a copy. Both stay on your device.</p>
+ {["Original","Copy"].map((name,i)=><label key={name}>{name}<input type="file" onChange={e=>void digest(i,e.target.files?.[0])}/><code>{results[i]}</code></label>)}
+ <div role="status">{ready?(results[0]===results[1]?"Fingerprints match.":"Different fingerprints."):"Waiting for two files"}</div>
+ <p>A match checks file contents only. Use registry verification to check the issuer.</p></section>
+}
 function FingerprintDemo() {
   const [changed, setChanged] = useState(false);
   const [label, hash] = samples[Number(changed)];
@@ -57,6 +77,7 @@ function FingerprintDemo() {
 
 export default function Home() {
   const reduced = useReducedMotion();
+  const [compare,mode]=useState(true);
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950/40 to-indigo-900 text-white relative overflow-hidden">
       {/* Background blobs */}
@@ -78,13 +99,13 @@ export default function Home() {
             Blockchain · IPFS · NLP
           </p>
           <h1 className="mb-4 text-4xl font-black leading-tight tracking-tight md:text-6xl">
-            Academic credentials,
+            One certificate.
             <span className="block bg-gradient-to-r from-indigo-300 via-purple-300 to-sky-300 bg-clip-text text-transparent">
-              easy to verify.
+              Two ways to check.
             </span>
           </h1>
           <p className="mb-8 max-w-xl text-base text-slate-300 md:text-lg">
-            Prepare academic PDFs, generate document fingerprints, and check records against a configured Ethereum registry.
+            Compare a copy with its original here, or verify the certificate against the Ethereum registry.
           </p>
 
           <div className="mb-10 flex flex-col items-center gap-4 sm:flex-row sm:items-stretch sm:flex-wrap sm:justify-center lg:justify-start">
@@ -109,7 +130,7 @@ export default function Home() {
           </div>
         </motion.div>
 
-        <FingerprintDemo />
+        <div className="proof-desk"><div className="proof-switch"><button aria-pressed={compare} onClick={()=>mode(true)}>Compare files</button><button aria-pressed={!compare} onClick={()=>mode(false)}>Try a sample</button></div>{compare?<CompareFiles/>:<FingerprintDemo/>}</div>
       </section>
       <section aria-label="Features" className="relative mx-auto max-w-6xl px-6 pb-14 md:px-12">
         <motion.div
