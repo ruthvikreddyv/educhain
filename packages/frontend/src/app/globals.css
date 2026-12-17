@@ -24,3 +24,60 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* Depth is confined to decorative layers so controls retain their hit areas. */
+body{isolation:isolate}
+body::before,body::after{content:"";pointer-events:none;position:fixed;z-index:-1;inset:0}
+body::before{background:radial-gradient(ellipse at 8% 16%,#332664,transparent 49%),radial-gradient(ellipse at 94% 75%,#103d55,transparent 48%),#080d22}
+body::after{background-image:linear-gradient(#958aff19 1px,transparent 1px),linear-gradient(90deg,#958aff19 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(105deg,#000,transparent 50%,#000)}
+:is(main .rounded-2xl.border,main>section.border){box-shadow:inset 0 1px #ffffff22,0 3px 0 #958aff20,0 15px 35px -21px #00132977}
+@media(prefers-reduced-motion:no-preference){
+ body::before{background-size:113% 116%;animation:ambientDrift 18s ease-in-out infinite alternate}
+ body::after{animation:latticeDrift 28s ease-in-out infinite alternate}
+ @keyframes ambientDrift{to{background-position:100% 92%}}
+ @keyframes latticeDrift{to{background-position:64px 32px}}
+ @keyframes settleIn{from{opacity:.45;translate:0 10px}}
+ @keyframes floatBadge{to{transform:perspective(430px) translateY(-5px) rotateX(8deg) rotateY(21deg) rotateZ(5deg)}}
+ @media(hover:hover){:is(main .rounded-2xl.border,main>section.border):hover{box-shadow:inset 0 1px #ffffff38,0 4px 0 #958aff44,0 18px 44px -20px #00132966}}
+}
+@media print{body::before,body::after{display:none}}
+
+body>div.min-h-screen.bg-slate-950,main.min-h-screen.bg-slate-950 {background:transparent}
+main .rounded-2xl.border,main>section.border{background:linear-gradient(145deg,#151c38f7,#0b1428f5);border-color:#929de554;border-radius:22px}
+main input:not([type=checkbox]){border-color:#91b0de59}
+main input:focus-visible,main button:focus-visible{outline:3px solid #86e8fc;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ main.mx-auto,main.bg-slate-950>section{animation:settleIn .5s ease-out}
+ main button:not(:disabled):hover{translate:0 -2px;filter:brightness(1.15)}
+ main button{transition:filter .2s,translate .2s}
+}
+:is(main.max-w-5xl>h1)::before{
+ content:"";display:inline-block;vertical-align:middle;flex:none;
+ width:54px;height:54px;margin:5px 16px 10px 3px;border-radius:26%;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M15%207H37L49%2019V57H15Z%20M37%207V20H49%20M23%2029H41%20M23%2037H36%20M23%2045H30%22%20stroke%3D%22%23392489%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/86% no-repeat,linear-gradient(145deg,#ffffffa8,transparent 58%,#0001),#bdb4ff;
+ box-shadow:inset 1px 2px 1px #fffb,0 3px #bdb4ff,0 6px #39248988,0 10px 14px #07182926;
+ transform:perspective(430px) rotateY(-20deg) rotateZ(-9deg);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){:is(main.max-w-5xl>h1)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
+@media(max-width:540px){:is(main.max-w-5xl>h1)::before{width:35px;height:35px;margin-right:10px}}
+
+:is(main.max-w-4xl>h1)::before{
+ content:"";display:inline-block;vertical-align:middle;flex:none;
+ width:54px;height:54px;margin:5px 16px 10px 3px;border-radius:26%;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M10%2022L32%209%2054%2022Z%20M16%2029V47%20M27%2029V47%20M38%2029V47%20M49%2029V47%20M10%2054H54%22%20stroke%3D%22%23754314%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/86% no-repeat,linear-gradient(145deg,#ffffffa8,transparent 58%,#0001),#ffd785;
+ box-shadow:inset 1px 2px 1px #fffb,0 3px #ffd785,0 6px #75431488,0 10px 14px #07182926;
+ transform:perspective(430px) rotateY(-20deg) rotateZ(-9deg);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){:is(main.max-w-4xl>h1)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
+@media(max-width:540px){:is(main.max-w-4xl>h1)::before{width:35px;height:35px;margin-right:10px}}
+
+:is(main.bg-slate-950 h1)::before{
+ content:"";display:inline-block;vertical-align:middle;flex:none;
+ width:44px;height:44px;margin:5px 16px 10px 3px;border-radius:26%;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%206L54%2015V29Q54%2047%2032%2058Q10%2047%2010%2029V15Z%20M20%2031L29%2040%2044%2024%22%20stroke%3D%22%23074948%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/86% no-repeat,linear-gradient(145deg,#ffffffa8,transparent 58%,#0001),#64e6d0;
+ box-shadow:inset 1px 2px 1px #fffb,0 3px #64e6d0,0 6px #07494888,0 10px 14px #07182926;
+ transform:perspective(430px) rotateY(-20deg) rotateZ(-9deg);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){:is(main.bg-slate-950 h1)::before{animation:floatBadge 4.6s ease-in-out infinite alternate}}
+@media(max-width:540px){:is(main.bg-slate-950 h1)::before{width:35px;height:35px;margin-right:10px}}
