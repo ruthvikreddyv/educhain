@@ -126,3 +126,10 @@ body:has(.issuer-nav [href="/verify"][aria-current]) .min-h-screen.bg-slate-950{
 .local-check [role=status]{color:#99fbd6;font-weight:700}
 main:has(.local-check){background:radial-gradient(ellipse at 84% 28%,#10505e,transparent 50%),linear-gradient(120deg,#050e22,#142044)}
 @media(prefers-reduced-motion:no-preference){.local-check{animation:panelFlow .55s}}
+
+.ec-pair{position:relative;color:#b9f8ea;font-size:14px}
+.ec-pair summary{border:1px solid #61d5be59;padding:10px 16px;border-radius:24px;cursor:pointer;background:#12313d}
+.ec-pair>div{position:absolute;top:calc(100% + 10px);right:0;background:#0b2037;border:1px solid #50d7c669;border-radius:20px;box-shadow:0 28px 70px #0009;padding:22px;width:min(390px,85vw);z-index:80}
+.ec-pair p{color:#d0d9eb;margin:12px 0}.ec-pair input{width:100%;padding:12px;background:#03142a;border-radius:10px}.ec-pair output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace;margin-top:14px}
+@media(max-width:1050px){.ec-pair[open]{width:100%}.ec-pair>div{position:static;width:100%;margin-top:10px}}
+@media(prefers-reduced-motion:no-preference){.ec-pair[open]>div{animation:openPair .22s ease-out}@keyframes openPair{from{opacity:0;translate:0 -8px}}}
