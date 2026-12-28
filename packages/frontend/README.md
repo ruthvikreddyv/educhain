@@ -1,30 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EduChain web frontend
 
-## Getting Started
+The Next.js application has screens for document upload, wallet-connected issuance, verification, and issuer activity. [The project guide](../../README.md) explains the hosted application and the separate research prototype.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 22 and pnpm. Run from this directory.
+
+~~~bash
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
-```
+~~~
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Use a synthetic PDF to exercise the upload workflow. The frontend sends uploads through its own `/api/process` route to the document API.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | When to set it |
+| --- | --- |
+| `EDUCHAIN_BACKEND_URL` | Set server-side to point at a local or alternative document API. The default points at the hosted API. |
+| `NEXT_PUBLIC_CERT_REGISTRY_ADDRESS` | Set to the address of your deployed registry before testing transactions. |
+| `NEXT_PUBLIC_CERT_REGISTRY_CHAIN_ID` | Set to `11155111` for Sepolia. |
+| `NEXT_PUBLIC_RPC_URL` | Optional public RPC URL for registry reads. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run `pnpm lint` and `pnpm build` from this directory. Routes live under [src/app/](src/app/) and the frontend ABI is in [src/lib/CertificateRegistryAbi.ts](src/lib/CertificateRegistryAbi.ts).

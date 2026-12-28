@@ -18,6 +18,17 @@ python3 -m uvicorn educhain.api:app --host 127.0.0.1 --port 8001
 
 On Windows use `python` in place of `python3`. The API documentation is at http://127.0.0.1:8001/docs. Core experiments require no third-party dependencies. Results are generated locally in outputs/, never copied from proposed target values.
 
+## Open the synthetic dashboard
+
+After running the command-line experiments, start the optional dashboard from this directory.
+
+~~~bash
+python3 -m pip install -r requirements.txt
+python3 -m uvicorn main:app --reload --port 8000
+~~~
+
+Open [localhost:8000](http://localhost:8000) to compare seeded evidence scenarios. [main.py](main.py) serves the bounded dashboard and its scenario endpoints. The test workflow runs from the [repository's GitHub Actions configuration](../.github/workflows/educhain-research.yml).
+
 ## Method
 
 - Evidence records contain claim, polarity, provenance source, reliability, authentication flag and derivation parents.
