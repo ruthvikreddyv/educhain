@@ -5,6 +5,14 @@ from pypdf import PdfReader
 
 app = FastAPI(title="EduChain Document API", version="1.0")
 
+@app.middleware("http")
+async def protect_document_responses(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
 @app.get("/")
 @app.get("/health")
 def health():

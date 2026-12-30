@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from pathlib import Path
@@ -10,6 +10,8 @@ import pdfplumber
 import re
 import os
 import subprocess
+
+from services.legacy_access import require_legacy_admin
 
 load_dotenv()
 
@@ -26,10 +28,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.middleware("http")
+async def protect_document_responses(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
 PINATA_API_KEY = os.getenv("PINATA_API_KEY")
 PINATA_SECRET_KEY = os.getenv("PINATA_SECRET_KEY")
 
 BLOCKCHAIN_SCRIPT = "../blockchain/scripts/register.js"
+MAX_PDF_BYTES = 4 * 1024 * 1024
 
 # Health Check
 
@@ -50,30 +61,34 @@ def register_on_blockchain(doc_hash, ipfs_cid):
                 ipfs_cid
             ],
             capture_output=True,
-            text=True
+            text=True,
+            timeout=20,
         )
 
         return result.stdout.strip()
 
-    except Exception as e:
-        return f"Blockchain registration failed: {str(e)}"
+    except (OSError, subprocess.SubprocessError):
+        return "Blockchain registration unavailable"
 
 
 # ---------------------------------------------------
 # Upload Certificate
 # ---------------------------------------------------
 
-@app.post("/upload")
-async def upload_certificate(file: UploadFile = File(...)):
+@app.post("/upload", dependencies=[Depends(require_legacy_admin)])
+def upload_certificate(file: UploadFile = File(...)):
 
     if file.content_type != "application/pdf":
-        return {"ok": False, "error": "Only PDF files are supported"}
+        raise HTTPException(415, "Only PDF files are supported")
+    content = file.file.read(MAX_PDF_BYTES + 1)
+    if len(content) > MAX_PDF_BYTES:
+        raise HTTPException(413, "PDF must be at most 4 MB")
+    if not content.startswith(b"%PDF-"):
+        raise HTTPException(422, "Expected a PDF")
+    if not PINATA_API_KEY or not PINATA_SECRET_KEY:
+        raise HTTPException(503, "Legacy publication storage is unavailable")
 
     try:
-
-        # Read file
-        content = await file.read()
-
         # Generate SHA256
         sha256_hash = hashlib.sha256(content).hexdigest()
 
@@ -109,8 +124,8 @@ async def upload_certificate(file: UploadFile = File(...)):
                 for page in pdf.pages:
                     page_text = page.extract_text() or ""
                     text += "\n" + page_text
-        except Exception as e:
-            print("PDF extraction error:", e)
+        except Exception:
+            raise HTTPException(422, "PDF text extraction failed")
 
         # Never log credential contents.
 
@@ -247,12 +262,10 @@ async def upload_certificate(file: UploadFile = File(...)):
             "message": "Certificate processed and registered.",
         }
 
-    except Exception as e:
-
-        return {
-            "ok": False,
-            "error": str(e)
-        }
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(502, "Legacy publication failed") from exc
 
 
 # ---------------------------------------------------
@@ -274,11 +287,11 @@ def verify_certificate(hash: str):
 
 issued_db = []
 
-@app.post("/store-issued")
+@app.post("/store-issued", dependencies=[Depends(require_legacy_admin)])
 async def store_issued(data: dict):
     issued_db.append(data)
     return {"ok": True}
 
-@app.get("/issuer/{issuer}")
+@app.get("/issuer/{issuer}", dependencies=[Depends(require_legacy_admin)])
 async def get_issuer_data(issuer: str):
-    return [x for x in issued_db if x["issuer"] == issuer]
+    return [x for x in issued_db if x.get("issuer") == issuer]

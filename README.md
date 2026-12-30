@@ -37,6 +37,8 @@ Open [localhost:3000](http://localhost:3000). Use a synthetic, text-based PDF up
 
 For registry transactions, configure `NEXT_PUBLIC_CERT_REGISTRY_ADDRESS` and `NEXT_PUBLIC_CERT_REGISTRY_CHAIN_ID=11155111` for a deployed Sepolia contract. The deploying administrator grants the issuer role. Use synthetic or opaque identifiers and avoid publishing credentials or personal information to a public chain or IPFS.
 
+The legacy backend publication and issuer-history endpoints require a server-only bearer token configured through `EDUCHAIN_LEGACY_ADMIN_TOKEN` (at least 32 random characters). The hosted document processor handles uploads in memory without publishing documents.
+
 ## Run the v2 research evaluation
 
 ~~~bash

@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 PINATA_API_KEY = os.getenv("PINATA_API_KEY")
-PINATA_SECRET_API_KEY = os.getenv("PINATA_SECRET_API_KEY")
+PINATA_SECRET_API_KEY = os.getenv("PINATA_SECRET_KEY")
 
 def upload_to_ipfs(file_bytes):
     url = "https://api.pinata.cloud/pinning/pinFileToIPFS"
@@ -19,9 +19,11 @@ def upload_to_ipfs(file_bytes):
         "pinata_secret_api_key": PINATA_SECRET_API_KEY
     }
 
-    response = requests.post(url, files=files, headers=headers)
+    if not PINATA_API_KEY or not PINATA_SECRET_API_KEY:
+        raise RuntimeError("Legacy publication storage is unavailable")
 
-    if response.status_code != 200:
-        raise Exception(f"IPFS upload failed: {response.text}")
+    response = requests.post(url, files=files, headers=headers, timeout=30)
+
+    response.raise_for_status()
 
     return response.json()["IpfsHash"]
